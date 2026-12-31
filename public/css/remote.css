@@ -64,9 +64,14 @@ body.remote-env {
   text-shadow: 1px 1px 0 var(--win-white);
 }
 
+.remote-toolbar-group .w95-select {
+  height: 23px;
+  padding: 1px 4px;
+}
+
 .remote-canvas-wrap {
-  margin: 4px;
-  background: #070b18;
+  padding: 2px;
+  background: #000000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -80,6 +85,13 @@ body.remote-env {
   image-rendering: pixelated;
   cursor: crosshair;
   touch-action: none;
+}
+
+@media (max-width: 720px) {
+  #remoteCanvas {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 .remote-status-dot {
@@ -125,10 +137,11 @@ body.remote-env {
   font-family: var(--win-mono);
   font-size: 13px;
   padding: 4px;
-  border-top: 2px solid var(--win-shadow);
-  border-left: 2px solid var(--win-shadow);
-  border-right: 2px solid var(--win-white);
-  border-bottom: 2px solid var(--win-white);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
   background: #ffffff;
   color: #000000;
   user-select: text;
@@ -142,16 +155,28 @@ body.remote-env {
 
 .remote-color-tile {
   height: 36px;
-  border-top: 2px solid var(--win-white);
-  border-left: 2px solid var(--win-white);
-  border-right: 2px solid var(--win-dark);
-  border-bottom: 2px solid var(--win-dark);
+  padding: 0;
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
+  box-shadow: inset -1px -1px 0 rgba(0, 0, 0, 0.35), inset 1px 1px 0 rgba(255, 255, 255, 0.45);
   cursor: pointer;
+  position: relative;
 }
 
 .remote-color-tile.selected {
   outline: 3px solid #000080;
   outline-offset: 1px;
+  transform: scale(0.95);
+}
+
+.remote-color-tile.selected::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  text-shadow: 2px 2px 0 #000;
 }
 
 .remote-upg-header {

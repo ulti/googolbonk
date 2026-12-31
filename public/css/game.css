@@ -184,109 +184,6 @@ body.desktop-env {
   gap: 10px;
 }
 
-/* Incremental Upgrades Window */
-.upgrades-window {
-  width: 356px;
-  max-width: calc(100vw - 24px);
-}
-
-.upgrades-body {
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.upg-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 8px;
-  background: #070b18;
-  color: #ffe600;
-  font-weight: 700;
-}
-
-.upg-goal-bar {
-  height: 10px;
-  background: #070b18;
-  padding: 1px;
-}
-
-.upg-goal-fill {
-  height: 100%;
-  width: 0%;
-  background: #00ccff;
-}
-
-.upg-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-height: 290px;
-  overflow-y: auto;
-  padding-right: 2px;
-}
-
-.upg-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 4px 6px;
-  background: #dfdfdf;
-  border-top: 1px solid #ffffff;
-  border-left: 1px solid #ffffff;
-  border-right: 1px solid #808080;
-  border-bottom: 1px solid #808080;
-}
-
-.upg-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.upg-name {
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.upg-stat {
-  color: #203060;
-  white-space: nowrap;
-}
-
-.upg-buy-btn {
-  min-width: 82px;
-  padding: 3px 8px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.wide-tree-toggle {
-  display: flex;
-  gap: 10px;
-  padding: 6px;
-  margin-bottom: 6px;
-}
-
-.wide-tree-toggle label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-}
-
-.wide-bounds-bar {
-  display: flex;
-  justify-content: space-between;
-  padding: 4px 6px;
-  margin-bottom: 6px;
-  background: #070b18;
-  color: #00e5ff;
-}
-
 .net-row {
   display: flex;
   flex-direction: column;
@@ -435,35 +332,6 @@ body.desktop-env {
   padding: 4px 6px;
 }
 
-/* Powerup Legend Strip */
-.legend-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px 6px;
-  background: var(--win-face);
-  border-top: 1px solid var(--win-white);
-  font-size: 10px;
-}
-
-.legend-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1px 5px;
-  background: #141a30;
-  color: #ffffff;
-  border: 1px solid #808080;
-  font-family: var(--win-mono);
-  font-size: 10px;
-}
-
-.legend-dot {
-  width: 7px;
-  height: 7px;
-  display: inline-block;
-}
-
 /* Help Window */
 .help-dialog {
   width: 440px;
@@ -503,6 +371,7 @@ body.desktop-env {
 /* Remote Play Host Dialog */
 .remote-host-dialog {
   width: 390px;
+  max-width: calc(100vw - 24px);
 }
 
 .remote-host-input {
@@ -510,10 +379,11 @@ body.desktop-env {
   font-family: var(--win-mono);
   font-size: 13px;
   padding: 3px 5px;
-  border-top: 2px solid var(--win-shadow);
-  border-left: 2px solid var(--win-shadow);
-  border-right: 2px solid var(--win-white);
-  border-bottom: 2px solid var(--win-white);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
   background: #ffffff;
   color: #000000;
 }
@@ -525,10 +395,11 @@ body.desktop-env {
   font-family: var(--win-mono);
   font-size: 13px;
   padding: 3px 5px;
-  border-top: 2px solid var(--win-shadow);
-  border-left: 2px solid var(--win-shadow);
-  border-right: 2px solid var(--win-white);
-  border-bottom: 2px solid var(--win-white);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
   background: #ffffff;
   color: #000000;
 }

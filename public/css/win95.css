@@ -57,22 +57,22 @@ html, body {
   image-rendering: pixelated;
 }
 
-/* Classic 3D Bevels */
+/* Classic 3D Bevels (Authentic 2px Win95 outer+inner borders) */
 .w95-raised {
   background: var(--win-face);
-  border-top: 2px solid var(--win-white);
-  border-left: 2px solid var(--win-white);
-  border-right: 2px solid var(--win-dark);
-  border-bottom: 2px solid var(--win-dark);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
   box-shadow: inset -1px -1px 0 var(--win-shadow), inset 1px 1px 0 var(--win-light);
 }
 
 .w95-sunken {
   background: var(--win-white);
-  border-top: 2px solid var(--win-shadow);
-  border-left: 2px solid var(--win-shadow);
-  border-right: 2px solid var(--win-white);
-  border-bottom: 2px solid var(--win-white);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
   box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
 }
 
@@ -87,11 +87,11 @@ html, body {
 /* Window Frame */
 .w95-window {
   background: var(--win-face);
-  border-top: 2px solid var(--win-light);
-  border-left: 2px solid var(--win-light);
-  border-right: 2px solid var(--win-dark);
-  border-bottom: 2px solid var(--win-dark);
-  box-shadow: inset 1px 1px 0 var(--win-white), inset -1px -1px 0 var(--win-shadow), 3px 3px 0 rgba(0, 0, 0, 0.35);
+  border-top: 1px solid var(--win-light);
+  border-left: 1px solid var(--win-light);
+  border-right: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
+  box-shadow: inset 1px 1px 0 var(--win-white), inset -1px -1px 0 var(--win-shadow);
   padding: 3px;
   display: flex;
   flex-direction: column;
@@ -189,10 +189,10 @@ html, body {
   background: var(--win-face);
   padding: 4px 12px;
   min-height: 23px;
-  border-top: 2px solid var(--win-white);
-  border-left: 2px solid var(--win-white);
-  border-right: 2px solid var(--win-dark);
-  border-bottom: 2px solid var(--win-dark);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
   box-shadow: inset -1px -1px 0 var(--win-shadow), inset 1px 1px 0 var(--win-light);
   cursor: pointer;
   user-select: none;
@@ -202,12 +202,12 @@ html, body {
   gap: 5px;
 }
 
-.w95-btn:active,
-.w95-btn.pressed {
-  border-top: 2px solid var(--win-dark);
-  border-left: 2px solid var(--win-dark);
-  border-right: 2px solid var(--win-white);
-  border-bottom: 2px solid var(--win-white);
+.w95-btn:active:not(:disabled),
+.w95-btn.pressed:not(:disabled) {
+  border-top: 1px solid var(--win-dark);
+  border-left: 1px solid var(--win-dark);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
   box-shadow: inset 1px 1px 0 var(--win-shadow);
   padding: 5px 11px 3px 13px;
 }
@@ -226,6 +226,10 @@ html, body {
 .w95-btn-primary {
   font-weight: 700;
   outline: 1px solid var(--win-dark);
+}
+
+.w95-btn-primary:disabled {
+  outline: none;
 }
 
 /* Menu Bar */
@@ -273,11 +277,11 @@ html, body {
   width: max-content;
   min-width: 196px;
   background: var(--win-face);
-  border-top: 2px solid var(--win-white);
-  border-left: 2px solid var(--win-white);
-  border-right: 2px solid var(--win-dark);
-  border-bottom: 2px solid var(--win-dark);
-  box-shadow: inset -1px -1px 0 var(--win-shadow), 2px 2px 0 rgba(0, 0, 0, 0.25);
+  border-top: 1px solid var(--win-light);
+  border-left: 1px solid var(--win-light);
+  border-right: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
+  box-shadow: inset 1px 1px 0 var(--win-white), inset -1px -1px 0 var(--win-shadow);
   padding: 2px;
   z-index: 200;
 }
@@ -340,7 +344,7 @@ html, body {
   z-index: 1;
 }
 
-/* Select & Input */
+/* Select, Text Input, Checkbox & Radio (Authentic Win95 controls) */
 .w95-select,
 .w95-input {
   font-family: var(--win-font);
@@ -348,11 +352,71 @@ html, body {
   background: var(--win-white);
   color: var(--win-text);
   padding: 3px 5px;
-  border-top: 2px solid var(--win-shadow);
-  border-left: 2px solid var(--win-shadow);
-  border-right: 2px solid var(--win-white);
-  border-bottom: 2px solid var(--win-white);
-  box-shadow: inset 1px 1px 0 var(--win-dark);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
+}
+
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  flex-shrink: 0;
+  background: var(--win-white);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+input[type="checkbox"]:active:not(:disabled) {
+  background: var(--win-face);
+}
+
+input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M1 4h1v1h1v1h1V5h1V4h1V3h1V2h1v2H7v1H6v1H5v1H4v1H3V7H2V6H1z' fill='%23000'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+input[type="checkbox"]:disabled {
+  background-color: var(--win-face);
+  cursor: default;
+}
+
+input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--win-white);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+input[type="radio"]:active:not(:disabled) {
+  background: var(--win-face);
+}
+
+input[type="radio"]:checked {
+  background-image: radial-gradient(circle, #000000 0px, #000000 2px, transparent 2.2px);
 }
 
 /* Status Bar */
@@ -447,10 +511,10 @@ html, body {
   font-weight: 700;
   padding: 3px 5px 1px 7px;
   background: repeating-conic-gradient(#c0c0c0 0% 25%, #dfdfdf 0% 50%) 50% / 2px 2px;
-  border-top: 2px solid var(--win-dark);
-  border-left: 2px solid var(--win-dark);
-  border-right: 2px solid var(--win-white);
-  border-bottom: 2px solid var(--win-white);
+  border-top: 1px solid var(--win-dark);
+  border-left: 1px solid var(--win-dark);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
   box-shadow: inset 1px 1px 0 var(--win-shadow);
 }
 
@@ -518,27 +582,51 @@ html, body {
   cursor: pointer;
 }
 
+/* Rotated -90deg: local right=screen top, local top=screen left, local left=screen bottom, local bottom=screen right */
 .w95-vol-range::-webkit-slider-runnable-track {
   height: 4px;
-  background: #808080;
-  border-top: 1px solid #000;
-  border-left: 1px solid #000;
-  border-right: 1px solid #fff;
-  border-bottom: 1px solid #fff;
+  background: var(--win-face);
+  border-right: 1px solid var(--win-shadow);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset -1px 1px 0 var(--win-dark);
 }
 
 .w95-vol-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 11px;
-  height: 18px;
-  margin-top: -8px;
+  height: 20px;
+  margin-top: -9px;
   background: var(--win-face);
-  border-top: 2px solid var(--win-white);
-  border-left: 2px solid var(--win-white);
-  border-right: 2px solid var(--win-dark);
-  border-bottom: 2px solid var(--win-dark);
-  box-shadow: inset -1px -1px 0 var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
+  box-shadow: inset 1px -1px 0 var(--win-shadow), inset -1px 1px 0 var(--win-light);
+}
+
+.w95-vol-range::-moz-range-track {
+  height: 4px;
+  background: var(--win-face);
+  border-right: 1px solid var(--win-shadow);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset -1px 1px 0 var(--win-dark);
+}
+
+.w95-vol-range::-moz-range-thumb {
+  width: 11px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--win-face);
+  border-right: 1px solid var(--win-white);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
+  box-shadow: inset 1px -1px 0 var(--win-shadow), inset -1px 1px 0 var(--win-light);
 }
 
 .w95-vol-mute {
@@ -611,11 +699,11 @@ html, body {
   background: var(--win-face);
   color: var(--win-text);
   padding: 3px 10px 4px 10px;
-  border-top: 2px solid var(--win-white);
-  border-left: 2px solid var(--win-white);
-  border-right: 2px solid var(--win-dark);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-dark);
   border-bottom: none;
-  box-shadow: inset -1px 0 0 var(--win-shadow);
+  box-shadow: inset 1px 1px 0 var(--win-light), inset -1px 0 0 var(--win-shadow);
   cursor: pointer;
   margin-top: 2px;
 }
@@ -643,7 +731,6 @@ html, body {
   background: #ffffe1;
   color: #000000;
   border: 1px solid #000000;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
   padding: 2px 6px;
   font-family: var(--win-font);
   font-size: 13px;

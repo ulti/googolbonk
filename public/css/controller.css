@@ -156,7 +156,7 @@ html, body.phone-env {
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   color: #ffffff;
   text-shadow: 1px 1px 0 #000;
   pointer-events: none;
@@ -240,7 +240,7 @@ html, body.phone-env {
   .btn-action-big {
     flex: 1;
     height: 100%;
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 
@@ -303,10 +303,11 @@ html, body.phone-env {
 
 .color-tile {
   height: 40px;
-  border-top: 2px solid var(--win-white);
-  border-left: 2px solid var(--win-white);
-  border-right: 2px solid var(--win-dark);
-  border-bottom: 2px solid var(--win-dark);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
+  box-shadow: inset -1px -1px 0 rgba(0, 0, 0, 0.35), inset 1px 1px 0 rgba(255, 255, 255, 0.45);
   cursor: pointer;
   position: relative;
   padding: 0;
@@ -345,6 +346,11 @@ html, body.phone-env {
 .dot-status.p2p { background: #00e030; }
 .dot-status.ws { background: #ffaa00; }
 .dot-status.err { background: #ff2222; }
+
+#pingText {
+  min-width: 54px;
+  justify-content: flex-end;
+}
 
 
 /* Phone Cooperative Upgrades Modal */
