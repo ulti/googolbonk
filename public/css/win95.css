@@ -464,6 +464,12 @@ input[type="radio"]:checked {
   height: 24px;
   min-height: 24px;
   gap: 5px;
+  flex-shrink: 0;
+}
+
+.w95-btn.w95-start-btn:active:not(:disabled),
+.w95-btn.w95-start-btn.pressed:not(:disabled) {
+  padding: 3px 7px 1px 9px;
 }
 
 .w95-task-divider {
@@ -507,15 +513,19 @@ input[type="radio"]:checked {
   display: block;
 }
 
-.w95-task-btn.active {
-  font-weight: 700;
+.w95-btn.w95-task-btn:active:not(:disabled),
+.w95-btn.w95-task-btn.active {
   padding: 3px 5px 1px 7px;
-  background: repeating-conic-gradient(#c0c0c0 0% 25%, #dfdfdf 0% 50%) 50% / 2px 2px;
   border-top: 1px solid var(--win-dark);
   border-left: 1px solid var(--win-dark);
   border-right: 1px solid var(--win-white);
   border-bottom: 1px solid var(--win-white);
   box-shadow: inset 1px 1px 0 var(--win-shadow);
+}
+
+.w95-btn.w95-task-btn.active {
+  font-weight: 700;
+  background: repeating-conic-gradient(#c0c0c0 0% 25%, #dfdfdf 0% 50%) 50% / 2px 2px;
 }
 
 .w95-tray {

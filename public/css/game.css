@@ -221,6 +221,10 @@ body.desktop-env {
   padding: 4px 6px;
 }
 
+.btn-row .w95-btn:active:not(:disabled) {
+  padding: 5px 5px 3px 7px;
+}
+
 /* Player Roster List */
 .roster-list {
   min-height: 82px;
