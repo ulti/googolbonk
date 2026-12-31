@@ -1,0 +1,687 @@
+/* Classic 1995 UI Design System — Wine clean-room sserife 8pt (LGPL-2.1+, 13px native 1:1 pixels) */
+@font-face {
+  font-family: "WineSserife8pt";
+  src: url("../fonts/wine-sserife-8pt.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "WineSserife8pt";
+  src: url("../fonts/wine-sserife-8pt-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --win-teal: #008080;
+  --win-face: #c0c0c0;
+  --win-light: #dfdfdf;
+  --win-white: #ffffff;
+  --win-shadow: #808080;
+  --win-dark: #000000;
+  --win-navy: #000080;
+  --win-navy-end: #1084d0;
+  --win-text: #000000;
+  --win-disabled: #808080;
+  --win-highlight: #000080;
+  --win-highlight-text: #ffffff;
+  --win-font: "WineSserife8pt", sans-serif;
+  --win-mono: "WineSserife8pt", monospace;
+}
+
+.hidden {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+  font-smooth: never;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--win-font);
+  font-size: 13px;
+  line-height: 15px;
+  font-weight: 400;
+  color: var(--win-text);
+  background: var(--win-teal);
+  font-synthesis: none;
+  image-rendering: pixelated;
+}
+
+/* Classic 3D Bevels */
+.w95-raised {
+  background: var(--win-face);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: inset -1px -1px 0 var(--win-shadow), inset 1px 1px 0 var(--win-light);
+}
+
+.w95-sunken {
+  background: var(--win-white);
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
+}
+
+.w95-sunken-gray {
+  background: var(--win-face);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+}
+
+/* Window Frame */
+.w95-window {
+  background: var(--win-face);
+  border-top: 2px solid var(--win-light);
+  border-left: 2px solid var(--win-light);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: inset 1px 1px 0 var(--win-white), inset -1px -1px 0 var(--win-shadow), 3px 3px 0 rgba(0, 0, 0, 0.35);
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+}
+
+.w95-titlebar {
+  background: linear-gradient(90deg, var(--win-navy) 0%, var(--win-navy-end) 100%);
+  color: var(--win-white);
+  padding: 3px 4px 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  user-select: none;
+  min-height: 22px;
+}
+
+.w95-window.inactive > .w95-titlebar {
+  background: linear-gradient(90deg, #808080 0%, #b5b5b5 100%);
+  color: #dfdfdf;
+}
+
+.w95-window.inactive > .w95-titlebar .w95-title-text {
+  text-shadow: none;
+}
+
+.w95-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.w95-title-text {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.w95-title-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.w95-title-controls {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.w95-ctrl-btn {
+  width: 16px;
+  height: 14px;
+  padding: 0;
+  color: var(--win-text);
+  background: var(--win-face);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
+  box-shadow: inset -1px -1px 0 var(--win-shadow), inset 1px 1px 0 var(--win-light);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.w95-ctrl-btn svg {
+  display: block;
+  pointer-events: none;
+}
+
+.w95-ctrl-btn:active {
+  border-top: 1px solid var(--win-dark);
+  border-left: 1px solid var(--win-dark);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-shadow);
+  padding-top: 1px;
+  padding-left: 1px;
+}
+
+/* Standard Win95 Button */
+.w95-btn {
+  font-family: var(--win-font);
+  font-size: 13px;
+  color: var(--win-text);
+  background: var(--win-face);
+  padding: 4px 12px;
+  min-height: 23px;
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: inset -1px -1px 0 var(--win-shadow), inset 1px 1px 0 var(--win-light);
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.w95-btn:active,
+.w95-btn.pressed {
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-shadow);
+  padding: 5px 11px 3px 13px;
+}
+
+.w95-btn:focus-visible {
+  outline: 1px dotted var(--win-dark);
+  outline-offset: -4px;
+}
+
+.w95-btn:disabled {
+  color: var(--win-disabled);
+  text-shadow: 1px 1px 0 var(--win-white);
+  cursor: default;
+}
+
+.w95-btn-primary {
+  font-weight: 700;
+  outline: 1px solid var(--win-dark);
+}
+
+/* Menu Bar */
+.w95-menubar {
+  display: flex;
+  align-items: center;
+  background: var(--win-face);
+  padding: 2px 2px 1px 2px;
+  border-bottom: 1px solid var(--win-shadow);
+  box-shadow: 0 1px 0 var(--win-white);
+  user-select: none;
+  position: relative;
+  z-index: 50;
+}
+
+.w95-menu-item {
+  position: relative;
+}
+
+.w95-menu-trigger {
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--win-font);
+  font-size: 13px;
+  padding: 2px 7px;
+  cursor: pointer;
+  color: var(--win-text);
+  white-space: nowrap;
+}
+
+.w95-menu-trigger:hover,
+.w95-menu-trigger:focus-visible,
+.w95-menu-item.open > .w95-menu-trigger,
+.w95-menu-item.active > .w95-menu-trigger {
+  background: var(--win-highlight);
+  color: var(--win-highlight-text);
+  outline: none;
+}
+
+.w95-menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  min-width: 196px;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: inset -1px -1px 0 var(--win-shadow), 2px 2px 0 rgba(0, 0, 0, 0.25);
+  padding: 2px;
+  z-index: 200;
+}
+
+.w95-menu-item.open > .w95-menu-dropdown {
+  display: block;
+}
+
+.w95-menu-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: var(--win-font);
+  font-size: 13px;
+  padding: 4px 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--win-text);
+  white-space: nowrap;
+}
+
+.w95-menu-option span {
+  white-space: nowrap;
+}
+
+.w95-menu-option:hover,
+.w95-menu-option.focused,
+.w95-menu-option:focus {
+  background: var(--win-highlight);
+  color: var(--win-highlight-text);
+  outline: none;
+}
+
+.w95-menu-sep {
+  height: 0;
+  margin: 3px 2px;
+  border-top: 1px solid var(--win-shadow);
+  border-bottom: 1px solid var(--win-white);
+}
+
+/* Groupbox — clean gap on BOTH dark shadow and white highlight lines behind legend! */
+.w95-fieldset {
+  border: 1px solid var(--win-shadow);
+  box-shadow: inset 1px 1px 0 var(--win-white), 1px 1px 0 var(--win-white);
+  padding: 8px;
+  margin: 0;
+}
+
+.w95-fieldset legend {
+  background: var(--win-face);
+  padding: 0 5px;
+  margin-left: 2px;
+  font-weight: 400;
+  color: var(--win-text);
+  position: relative;
+  z-index: 1;
+}
+
+/* Select & Input */
+.w95-select,
+.w95-input {
+  font-family: var(--win-font);
+  font-size: 13px;
+  background: var(--win-white);
+  color: var(--win-text);
+  padding: 3px 5px;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-dark);
+}
+
+/* Status Bar */
+.w95-statusbar {
+  display: flex;
+  gap: 3px;
+  padding-top: 3px;
+  user-select: none;
+}
+
+.w95-status-cell {
+  background: var(--win-face);
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  padding: 2px 6px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* Taskbar */
+.w95-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-white);
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  gap: 4px;
+  z-index: 5000;
+  user-select: none;
+}
+
+.w95-start-btn {
+  font-weight: 700;
+  padding: 2px 8px;
+  height: 24px;
+  min-height: 24px;
+  gap: 5px;
+}
+
+.w95-task-divider {
+  width: 2px;
+  height: 20px;
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  margin: 0 2px;
+}
+
+.w95-task-list {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.w95-task-btn {
+  height: 24px;
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: 13px;
+  width: 156px;
+  flex: 0 1 156px;
+  min-width: 48px;
+  justify-content: flex-start;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.w95-task-btn .task-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.w95-task-btn svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.w95-task-btn.active {
+  font-weight: 700;
+  padding: 3px 5px 1px 7px;
+  background: repeating-conic-gradient(#c0c0c0 0% 25%, #dfdfdf 0% 50%) 50% / 2px 2px;
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-shadow);
+}
+
+.w95-tray {
+  margin-left: auto;
+  height: 24px;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.tray-vol-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Authentic Win95 Vertical Volume Control Popup */
+.w95-volume-popup {
+  position: fixed;
+  right: 52px;
+  bottom: 32px;
+  width: 84px;
+  padding: 6px 8px 8px 8px;
+  z-index: 6000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.w95-volume-popup.hidden {
+  display: none;
+}
+
+.w95-vol-title {
+  font-size: 13px;
+  text-align: center;
+}
+
+.w95-vol-slider-wrap {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.w95-vol-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 84px;
+  height: 18px;
+  transform: rotate(-90deg);
+  background: transparent;
+  cursor: pointer;
+}
+
+.w95-vol-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #808080;
+  border-top: 1px solid #000;
+  border-left: 1px solid #000;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+}
+
+.w95-vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 18px;
+  margin-top: -8px;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: inset -1px -1px 0 var(--win-shadow);
+}
+
+.w95-vol-mute {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Compact Classic Windows 95 Start Menu (no vertical sidebar banner) */
+.w95-start-menu {
+  position: fixed;
+  left: 2px;
+  bottom: 30px;
+  width: 186px;
+  z-index: 6000;
+  display: flex;
+  padding: 2px;
+  user-select: none;
+}
+
+.w95-start-menu.hidden {
+  display: none;
+}
+
+.w95-start-items {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+.w95-start-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 5px 8px;
+  text-align: left;
+  font-family: var(--win-font);
+  font-size: 13px;
+  color: var(--win-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.w95-start-item:hover,
+.w95-start-item:focus {
+  background: var(--win-highlight);
+  color: var(--win-highlight-text);
+  outline: none;
+}
+
+/* Authentic Win95 Property Sheet Tabs */
+.w95-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 4px;
+  position: relative;
+  z-index: 2;
+  margin-bottom: -2px;
+}
+
+.w95-tab {
+  font-family: var(--win-font);
+  font-size: 13px;
+  background: var(--win-face);
+  color: var(--win-text);
+  padding: 3px 10px 4px 10px;
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: none;
+  box-shadow: inset -1px 0 0 var(--win-shadow);
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.w95-tab.active {
+  margin-top: 0;
+  padding-bottom: 6px;
+  font-weight: 700;
+}
+
+.w95-tab.hidden {
+  display: none;
+}
+
+.w95-tab-panel {
+  padding: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Classic Windows 95 Hover Tooltip */
+.w95-tooltip {
+  position: fixed;
+  z-index: 9500;
+  background: #ffffe1;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  padding: 2px 6px;
+  font-family: var(--win-font);
+  font-size: 13px;
+  line-height: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.w95-tooltip.hidden {
+  display: none;
+}
+
+/* Modal Backdrop */
+.w95-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  bottom: 30px;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+}
+
+.w95-modal-backdrop.hidden {
+  display: none;
+}
+
+/* Tiny 4-color Win95 Flag CSS Icon */
+.win-flag-icon {
+  display: inline-grid;
+  grid-template-columns: 5px 5px;
+  grid-template-rows: 5px 5px;
+  gap: 1px;
+  width: 11px;
+  height: 11px;
+}
+.win-flag-icon i:nth-child(1) { background: #ff0000; }
+.win-flag-icon i:nth-child(2) { background: #00aa00; }
+.win-flag-icon i:nth-child(3) { background: #0000ff; }
+.win-flag-icon i:nth-child(4) { background: #ffcc00; }

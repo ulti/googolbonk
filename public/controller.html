@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>GoogolBonk Gamepad</title>
+  <link rel="stylesheet" href="./css/win95.css" />
+  <link rel="stylesheet" href="./css/controller.css" />
+</head>
+<body class="phone-env">
+  <section class="w95-window phone-window">
+    <div class="w95-titlebar">
+      <div class="w95-titlebar-left">
+        <span class="w95-title-text" id="phoneTitle">GoogolBonk Gamepad</span>
+      </div>
+      <div class="w95-title-controls">
+        <button class="w95-ctrl-btn" id="btnFullscreen" title="Fullscreen" aria-label="Fullscreen">
+          <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><rect x="1" y="1" width="8" height="2" fill="#000"/><rect x="1" y="3" width="1" height="5" fill="#000"/><rect x="8" y="3" width="1" height="5" fill="#000"/><rect x="1" y="7" width="8" height="1" fill="#000"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Quick Bar: Color Picker, Control Mode, Live Board & Points -->
+    <div class="phone-toolbar">
+      <div class="phone-toolbar-group">
+        <button class="w95-btn" id="btnOpenColor" style="padding:2px 8px;">
+          <span class="color-btn-swatch" id="toolbarSwatch"></span>
+          <span>Color</span>
+        </button>
+        <button class="w95-btn" id="btnToggleMode" style="padding:2px 8px;">Mode: Direct</button>
+      </div>
+      <div class="phone-toolbar-group">
+        <span class="hud-pill" id="hudBoard">#1</span>
+        <span class="hud-pill" id="hudScore">0</span>
+      </div>
+    </div>
+
+    <!-- Main Touch Deck -->
+    <div class="control-deck">
+      <div class="w95-sunken touchpad" id="touchpad">
+        <div class="touchpad-grid"></div>
+        <div class="touchpad-groove"></div>
+        <div class="touchpad-hint" id="touchpadHint">SLIDE LEFT / RIGHT</div>
+        <div class="mini-paddle" id="miniPaddle">P1</div>
+        <div class="touchpad-ticks">
+          <span>◀ LEFT</span>
+          <span>CENTER</span>
+          <span>RIGHT ▶</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="w95-btn w95-btn-primary btn-action-big" id="btnAction">LAUNCH</button>
+      </div>
+    </div>
+
+    <!-- Bottom Win95 Status Bar -->
+    <div class="w95-statusbar">
+      <div class="w95-status-cell" style="flex:1;overflow:hidden;">
+        <span class="dot-status" id="statusDot"></span>
+        <span id="statusText" style="overflow:hidden;text-overflow:ellipsis;">Connecting...</span>
+      </div>
+      <div class="w95-status-cell" id="pingText">-- ms</div>
+    </div>
+  </section>
+
+  <!-- Win95 Color Picker Modal -->
+  <div class="picker-backdrop hidden" id="colorModal">
+    <div class="w95-window picker-dialog">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-text" id="pickerTitle">Choose Paddle Color</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnClosePicker" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="picker-body">
+        <div class="w95-sunken paddle-preview-box">
+          <div class="preview-paddle" id="previewPaddle">P1</div>
+        </div>
+        <div class="color-grid" id="colorGrid"></div>
+        <button class="w95-btn w95-btn-primary picker-ready-btn" id="btnPickerReady">START PLAYING ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone Cooperative Upgrades Modal -->
+  <div class="picker-backdrop hidden" id="upgradesModal">
+    <div class="w95-window phone-upg-dialog">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges">
+              <rect x="1" y="1" width="12" height="12" fill="#000080"/>
+              <rect x="6" y="3" width="2" height="8" fill="#ffe600"/>
+              <rect x="4" y="5" width="6" height="2" fill="#ffe600"/>
+            </svg>
+          </span>
+          <span class="w95-title-text">Upgrades</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnCloseUpgrades" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="phone-upg-body">
+        <div class="w95-sunken phone-upg-header">
+          <span id="upgPointsText">0 pts</span>
+        </div>
+
+        <div class="w95-tabs phone-upg-tabs" id="upgTabs">
+          <button class="w95-tab active" data-tab="core">Core</button>
+          <button class="w95-tab" data-tab="powerups">Powerups</button>
+          <button class="w95-tab hidden" data-tab="wide" id="tabWide">Wide</button>
+          <button class="w95-tab" data-tab="econ">Econ</button>
+          <button class="w95-tab hidden" data-tab="shadow" id="tabShadow">Shadow</button>
+        </div>
+
+        <div class="w95-raised w95-tab-panel phone-upg-panel">
+          <div id="wideTreeControls" class="hidden">
+            <div class="w95-sunken-gray phone-wide-toggle">
+              <label><input type="radio" name="wideTree" value="max" id="radioWideMax" checked /><span>Max Tree</span></label>
+              <label><input type="radio" name="wideTree" value="min" id="radioWideMin" /><span>Min Tree</span></label>
+            </div>
+            <div class="w95-sunken phone-wide-bounds">
+              <span id="wideMinLabel">Min: 60px</span>
+              <span id="wideBaseLabel">Base: 86px</span>
+              <span id="wideMaxLabel">Max: 240px</span>
+            </div>
+          </div>
+          <div class="phone-upg-list" id="upgList"></div>
+        </div>
+
+        <button class="w95-btn w95-btn-primary phone-upg-done" id="btnDoneUpgrades">BACK TO PADDLE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/vendor/peerjs.min.js"></script>
+  <script src="./js/protocol.js"></script>
+  <script src="./js/upgrades.js"></script>
+  <script src="./js/rtc-client.js"></script>
+  <script src="./js/controller-app.js"></script>
+</body>
+</html>

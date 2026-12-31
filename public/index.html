@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoogolBonk</title>
+  <link rel="stylesheet" href="./css/win95.css" />
+  <link rel="stylesheet" href="./css/game.css" />
+</head>
+<body class="desktop-env">
+  <!-- Desktop Layer Icons (behind all windows) -->
+  <div class="desktop-icons">
+    <button class="desktop-icon" id="iconGame" title="GoogolBonk">
+      <span class="desktop-icon-glyph">
+        <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="1" y="2" width="14" height="4" fill="#ff2244" stroke="#000" stroke-width="1"/>
+          <rect x="1" y="6" width="7" height="4" fill="#00ccff" stroke="#000" stroke-width="1"/>
+          <rect x="8" y="6" width="7" height="4" fill="#ffdd00" stroke="#000" stroke-width="1"/>
+          <rect x="4" y="13" width="8" height="2" fill="#22dd44"/>
+          <rect x="7" y="10" width="2" height="2" fill="#ffffff"/>
+        </svg>
+      </span>
+      <span>GoogolBonk</span>
+    </button>
+    <button class="desktop-icon" id="iconConnect" title="QR Connect">
+      <span class="desktop-icon-glyph">
+        <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="4" y="1" width="8" height="14" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+          <rect x="5" y="3" width="6" height="8" fill="#000080"/>
+          <rect x="6" y="5" width="4" height="2" fill="#00ff99"/>
+          <rect x="7" y="12" width="2" height="2" fill="#404040"/>
+        </svg>
+      </span>
+      <span>QR Connect</span>
+    </button>
+    <button class="desktop-icon" id="iconTestPhone" title="Test Phone">
+      <span class="desktop-icon-glyph">
+        <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="1" y="4" width="14" height="8" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+          <rect x="3" y="7" width="4" height="2" fill="#000"/>
+          <rect x="4" y="6" width="2" height="4" fill="#000"/>
+          <rect x="10" y="6" width="2" height="2" fill="#ff0000"/>
+          <rect x="12" y="8" width="2" height="2" fill="#0000ff"/>
+        </svg>
+      </span>
+      <span>Test Phone</span>
+    </button>
+    <button class="desktop-icon" id="iconRemote" title="Remote Play">
+      <span class="desktop-icon-glyph">
+        <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="1" y="2" width="8" height="6" fill="#008080" stroke="#000" stroke-width="1"/>
+          <rect x="7" y="7" width="8" height="6" fill="#000080" stroke="#000" stroke-width="1"/>
+          <rect x="9" y="9" width="4" height="2" fill="#00ff99"/>
+          <rect x="4" y="10" width="3" height="1" fill="#ffe600"/>
+        </svg>
+      </span>
+      <span>Remote Play</span>
+    </button>
+    <button class="desktop-icon" id="iconHelp" title="Readme.txt">
+      <span class="desktop-icon-glyph">
+        <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="2" y="1" width="10" height="14" fill="#ffffff" stroke="#000" stroke-width="1"/>
+          <rect x="4" y="4" width="6" height="1" fill="#000080"/>
+          <rect x="4" y="7" width="6" height="1" fill="#808080"/>
+          <rect x="4" y="10" width="4" height="1" fill="#808080"/>
+        </svg>
+      </span>
+      <span>Readme.txt</span>
+    </button>
+  </div>
+
+  <main class="desktop-area" id="desktopArea">
+    <!-- Main GoogolBonk Window -->
+    <section class="w95-window floating-window game-window" id="gameWindow" data-win="game">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges">
+              <rect x="1" y="2" width="12" height="3" fill="#ff2244"/>
+              <rect x="1" y="6" width="6" height="3" fill="#00ccff"/>
+              <rect x="7" y="6" width="6" height="3" fill="#ffdd00"/>
+              <rect x="3" y="11" width="8" height="2" fill="#22dd44"/>
+            </svg>
+          </span>
+          <span class="w95-title-text" id="windowTitle">GoogolBonk</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnMinimizeGame" title="Minimize" aria-label="Minimize">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><rect x="1" y="6" width="7" height="2" fill="#000"/></svg>
+          </button>
+          <button class="w95-ctrl-btn" id="btnToggleConnectTop" title="QR Connect" aria-label="Maximize">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><rect x="1" y="1" width="8" height="2" fill="#000"/><rect x="1" y="3" width="1" height="5" fill="#000"/><rect x="8" y="3" width="1" height="5" fill="#000"/><rect x="1" y="7" width="8" height="1" fill="#000"/></svg>
+          </button>
+          <button class="w95-ctrl-btn" id="btnCloseGame" title="Close" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Classic Windows 95 Menu Bar -->
+      <nav class="w95-menubar" id="menuBar" role="menubar">
+        <div class="w95-menu-item" data-menu-key="g">
+          <button class="w95-menu-trigger" role="menuitem" aria-haspopup="true"><u>G</u>ame</button>
+          <div class="w95-menu-dropdown" role="menu">
+            <button class="w95-menu-option" data-action="restart" data-key="n" role="menuitem"><span><u>N</u>ew Run</span><span>F2</span></button>
+            <div class="w95-menu-sep"></div>
+            <button class="w95-menu-option" data-action="toggle-local" data-key="m" role="menuitem"><span>Toggle <u>M</u>ouse Paddle</span><span>M</span></button>
+            <button class="w95-menu-option" data-action="open-test-phone" data-key="t" role="menuitem"><span>Open <u>T</u>est Phone Tab</span><span></span></button>
+            <button class="w95-menu-option" data-action="open-remote" data-key="p" role="menuitem"><span>Remote <u>P</u>lay...</span><span></span></button>
+            <div class="w95-menu-sep"></div>
+            <button class="w95-menu-option" data-action="open-network" data-key="o" role="menuitem"><span>Network <u>O</u>ptions...</span><span></span></button>
+            <button class="w95-menu-option" data-action="toggle-mute" data-key="s" role="menuitem"><span id="menuMuteLabel">Mute <u>S</u>ound</span><span>S</span></button>
+            <div class="w95-menu-sep"></div>
+            <button class="w95-menu-option" data-action="reset-save" data-key="r" role="menuitem"><span><u>R</u>eset All Progress</span><span></span></button>
+            <button class="w95-menu-option" data-action="close-game" data-key="x" role="menuitem"><span>E<u>x</u>it</span><span>Ctrl+W</span></button>
+          </div>
+        </div>
+
+        <div class="w95-menu-item" data-menu-key="p">
+          <button class="w95-menu-trigger" role="menuitem" aria-haspopup="true"><u>P</u>owerups</button>
+          <div class="w95-menu-dropdown" role="menu">
+            <button class="w95-menu-option" data-powerup="MULTI" data-key="e" role="menuitem"><span>Drop <u>E</u>xtra Balls</span><span>1</span></button>
+            <button class="w95-menu-option" data-powerup="LAVA" data-key="l" role="menuitem"><span>Drop <u>L</u>ava Ball</span><span>2</span></button>
+            <button class="w95-menu-option" data-powerup="ICE" data-key="i" role="menuitem"><span>Drop <u>I</u>ce Ball</span><span>7</span></button>
+            <button class="w95-menu-option" data-powerup="BOOM" data-key="b" role="menuitem"><span>Drop <u>B</u>oomerang</span><span>3</span></button>
+            <div class="w95-menu-sep"></div>
+            <button class="w95-menu-option" data-powerup="WIDE" data-key="w" role="menuitem"><span>Drop <u>W</u>ide Paddle</span><span>4</span></button>
+            <button class="w95-menu-option" data-powerup="LASER" data-key="a" role="menuitem"><span>Drop L<u>a</u>ser Upgrade</span><span>5</span></button>
+            <button class="w95-menu-option" data-powerup="WALL" data-key="f" role="menuitem"><span>Drop <u>F</u>loor Wall</span><span>6</span></button>
+          </div>
+        </div>
+
+        <div class="w95-menu-item" data-menu-key="h">
+          <button class="w95-menu-trigger" role="menuitem" aria-haspopup="true"><u>H</u>elp</button>
+          <div class="w95-menu-dropdown" role="menu">
+            <button class="w95-menu-option" data-action="help" data-key="c" role="menuitem"><span><u>C</u>ontrols &amp; Network</span><span>F1</span></button>
+            <button class="w95-menu-option" data-action="toggle-connect" data-key="q" role="menuitem"><span>Open <u>Q</u>R Connect</span><span></span></button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Crisp 1:1 640x520 Arcade Canvas -->
+      <div class="w95-sunken game-canvas-wrap">
+        <canvas id="gameCanvas" width="640" height="520"></canvas>
+      </div>
+
+      <!-- Recessed Win95 Status Bar -->
+      <div class="w95-statusbar">
+        <div class="w95-status-cell" style="flex:1" id="statusPlayers">Players: 0</div>
+        <div class="w95-status-cell" id="statusBalls">Balls: 1</div>
+        <div class="w95-status-cell" id="statusNet">LAN Ready</div>
+      </div>
+    </section>
+
+    <!-- QR Connect Window -->
+    <aside class="w95-window floating-window connect-window" id="connectWindow" data-win="connect">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges">
+              <rect x="3" y="1" width="8" height="12" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+              <rect x="4" y="3" width="6" height="6" fill="#000080"/>
+              <rect x="5" y="5" width="4" height="2" fill="#00ff99"/>
+            </svg>
+          </span>
+          <span class="w95-title-text">QR Connect</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnMinimizeConnect" title="Minimize" aria-label="Minimize">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><rect x="1" y="6" width="7" height="2" fill="#000"/></svg>
+          </button>
+          <button class="w95-ctrl-btn" id="btnCloseConnect" title="Close" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="connect-body">
+        <div class="w95-sunken qr-frame">
+          <div id="qrBox">Loading QR...</div>
+          <div class="room-badge" id="roomCodeBadge">ROOM ----</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="w95-btn w95-btn-primary" id="btnLocalPaddle">Mouse Paddle</button>
+          <button class="w95-btn" id="btnOpenPhoneTab">+ Test Phone</button>
+        </div>
+
+        <fieldset class="w95-fieldset">
+          <legend>Connected Players</legend>
+          <div class="w95-sunken roster-list" id="rosterList">
+            <div class="roster-empty">Scan QR or press a gamepad button.</div>
+          </div>
+        </fieldset>
+      </div>
+    </aside>
+
+    <!-- Remote Play P2P Rollback Window (Closed by Default) -->
+    <section class="w95-window floating-window remote-host-dialog hidden" id="remoteWindow" data-win="remote">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges">
+              <rect x="1" y="2" width="7" height="5" fill="#008080" stroke="#000" stroke-width="1"/>
+              <rect x="6" y="6" width="7" height="5" fill="#000080" stroke="#000" stroke-width="1"/>
+              <rect x="8" y="8" width="3" height="2" fill="#00ff99"/>
+            </svg>
+          </span>
+          <span class="w95-title-text">Remote Play</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnCloseRemote" title="Close" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="network-body">
+        <fieldset class="w95-fieldset">
+          <legend>Room Link</legend>
+          <input type="text" class="remote-host-input" id="remoteLinkInput" readonly />
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="w95-btn" id="btnCopyRemoteLink">Copy Link</button>
+            <button class="w95-btn w95-btn-primary" id="btnOpenRemoteTab">+ Test Remote Tab</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="w95-fieldset">
+          <legend>Direct P2P Code</legend>
+          <div class="btn-row" style="margin-bottom:6px;">
+            <button class="w95-btn w95-btn-primary" id="btnGenOffer">Generate Offer</button>
+            <button class="w95-btn" id="btnCopyOffer">Copy Offer</button>
+          </div>
+          <textarea class="remote-host-textarea" id="hostOfferBox" readonly placeholder="Click Generate Offer to create a serverless P2P code..."></textarea>
+          <textarea class="remote-host-textarea" id="hostAnswerBox" style="margin-top:6px;" placeholder="Paste friend's Answer code here..."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <span id="hostP2PStatus" class="proto-hint">Idle</span>
+            <button class="w95-btn w95-btn-primary" id="btnApplyAnswer">Connect Peer</button>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- Network Options Window (Closed by Default) -->
+    <section class="w95-window floating-window network-dialog hidden" id="networkWindow" data-win="network">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges">
+              <rect x="2" y="2" width="10" height="7" fill="#008080" stroke="#000" stroke-width="1"/>
+              <rect x="6" y="9" width="2" height="2" fill="#000"/>
+              <rect x="2" y="11" width="10" height="2" fill="#000080"/>
+            </svg>
+          </span>
+          <span class="w95-title-text">Network Options</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnCloseNetwork" title="Close" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="network-body">
+        <fieldset class="w95-fieldset">
+          <legend>Local Network</legend>
+          <div class="net-row">
+            <label for="siteOriginInput">Site Host:</label>
+            <input type="text" class="remote-host-input" id="siteOriginInput" placeholder="Optional public host" />
+          </div>
+          <div class="net-row" style="margin-top:8px;">
+            <label for="ipSelect">LAN Host:</label>
+            <select class="w95-select" id="ipSelect"></select>
+          </div>
+          <div class="proto-toggle" style="margin-top:8px;">
+            <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" id="httpsToggle" />
+              <span>Use HTTPS for iOS WebRTC</span>
+            </label>
+          </div>
+          <div class="proto-hint" id="protoHint" style="margin-top:6px;">
+            HTTP connects with zero cert prompt. Enable HTTPS for strict iOS Safari WebRTC P2P.
+          </div>
+        </fieldset>
+        <div style="text-align:right;">
+          <button class="w95-btn w95-btn-primary" id="btnOkNetwork">OK</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Readme.txt Floating Window -->
+    <section class="w95-window floating-window help-dialog hidden" id="helpModal" data-win="help">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges">
+              <rect x="2" y="1" width="10" height="12" fill="#fff" stroke="#000" stroke-width="1"/>
+              <rect x="4" y="4" width="6" height="1" fill="#000080"/>
+              <rect x="4" y="7" width="6" height="1" fill="#808080"/>
+            </svg>
+          </span>
+          <span class="w95-title-text">Readme.txt</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnCloseHelp" title="Close" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="help-body">
+        <p><strong>GoogolBonk</strong> - Cooperative LAN bonker.</p>
+        <h4>Join &amp; Upgrade</h4>
+        <ul>
+          <li>Scan QR Connect on phones on the same Wi-Fi, or press any gamepad button.</li>
+          <li>Buy cooperative upgrades live on your phone when Upgrades lights up.</li>
+          <li>Gamepad: Left Stick moves, A launches, LB / RB cycles color.</li>
+        </ul>
+        <h4>Shortcuts</h4>
+        <ul>
+          <li><strong>M</strong> - Mouse paddle · <strong>Space</strong> - Launch · <strong>F2</strong> - New Run</li>
+          <li><strong>Alt+G / P / H</strong> · <strong>F6 / Alt+Tab</strong> · <strong>Ctrl+W / Esc</strong></li>
+        </ul>
+        <div style="text-align:right;margin-top:10px;">
+          <button class="w95-btn w95-btn-primary" id="btnOkHelp">OK</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Classic Win95 Alt+Tab / F6 Window Switcher Overlay -->
+  <div class="w95-modal-backdrop hidden" id="switcherModal">
+    <div class="w95-window switcher-dialog">
+      <div class="switcher-body">
+        <div class="switcher-tiles" id="switcherTiles"></div>
+        <div class="w95-sunken-gray switcher-label" id="switcherLabel">GoogolBonk</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Classic Windows 95 Start Menu (no sidebar banner) -->
+  <div class="w95-raised w95-start-menu hidden" id="startMenu">
+    <div class="w95-start-items">
+      <button class="w95-start-item" data-start="game">
+        <svg width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="1" y="2" width="12" height="3" fill="#ff2244"/><rect x="1" y="6" width="6" height="3" fill="#00ccff"/><rect x="7" y="6" width="6" height="3" fill="#ffdd00"/><rect x="3" y="11" width="8" height="2" fill="#22dd44"/></svg>
+        <span>GoogolBonk</span>
+      </button>
+      <button class="w95-start-item" data-start="connect">
+        <svg width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="3" y="1" width="8" height="12" fill="#c0c0c0" stroke="#000" stroke-width="1"/><rect x="4" y="3" width="6" height="6" fill="#000080"/><rect x="5" y="5" width="4" height="2" fill="#00ff99"/></svg>
+        <span>QR Connect</span>
+      </button>
+      <button class="w95-start-item" data-start="remote">
+        <svg width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="1" y="2" width="7" height="5" fill="#008080" stroke="#000" stroke-width="1"/><rect x="6" y="6" width="7" height="5" fill="#000080" stroke="#000" stroke-width="1"/><rect x="8" y="8" width="3" height="2" fill="#00ff99"/></svg>
+        <span>Remote Play</span>
+      </button>
+      <div class="w95-menu-sep"></div>
+      <button class="w95-start-item" data-start="fullscreen" id="startFullscreenItem">
+        <svg width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="1" y="2" width="12" height="9" fill="#008080" stroke="#000" stroke-width="1"/><rect x="3" y="4" width="3" height="1" fill="#fff"/><rect x="3" y="4" width="1" height="3" fill="#fff"/><rect x="8" y="8" width="3" height="1" fill="#fff"/><rect x="10" y="6" width="1" height="3" fill="#fff"/><rect x="4" y="12" width="6" height="1" fill="#000"/></svg>
+        <span id="startFullscreenLabel">Enter Full Screen</span>
+      </button>
+      <button class="w95-start-item" data-start="help">
+        <svg width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="2" y="1" width="10" height="12" fill="#fff" stroke="#000" stroke-width="1"/><rect x="4" y="4" width="6" height="1" fill="#000080"/><rect x="4" y="7" width="6" height="1" fill="#808080"/></svg>
+        <span>Readme.txt</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Windows 95 Vertical Volume Control Popup -->
+  <div class="w95-raised w95-volume-popup hidden" id="volumePopup">
+    <div class="w95-vol-title">Volume</div>
+    <div class="w95-vol-slider-wrap">
+      <input type="range" min="0" max="100" value="80" class="w95-vol-range" id="volSlider" aria-label="Volume" />
+    </div>
+    <label class="w95-vol-mute">
+      <input type="checkbox" id="volMuteCheck" />
+      <span>Mute</span>
+    </label>
+  </div>
+
+  <!-- Classic Windows 95 Taskbar -->
+  <footer class="w95-taskbar">
+    <button class="w95-btn w95-start-btn" id="btnStart">
+      <span class="win-flag-icon"><i></i><i></i><i></i><i></i></span>
+      <span>Start</span>
+    </button>
+    <div class="w95-task-divider"></div>
+    <div class="w95-task-list">
+      <button class="w95-btn w95-task-btn active" id="taskGame">
+        <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="1" y="2" width="12" height="3" fill="#ff2244"/><rect x="1" y="6" width="6" height="3" fill="#00ccff"/><rect x="7" y="6" width="6" height="3" fill="#ffdd00"/><rect x="3" y="11" width="8" height="2" fill="#22dd44"/></svg>
+        <span class="task-label">GoogolBonk</span>
+      </button>
+      <button class="w95-btn w95-task-btn" id="taskConnect">
+        <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="3" y="1" width="8" height="12" fill="#c0c0c0" stroke="#000" stroke-width="1"/><rect x="4" y="3" width="6" height="6" fill="#000080"/><rect x="5" y="5" width="4" height="2" fill="#00ff99"/></svg>
+        <span class="task-label">QR Connect</span>
+      </button>
+      <button class="w95-btn w95-task-btn hidden" id="taskRemote">
+        <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="1" y="2" width="7" height="5" fill="#008080" stroke="#000" stroke-width="1"/><rect x="6" y="6" width="7" height="5" fill="#000080" stroke="#000" stroke-width="1"/><rect x="8" y="8" width="3" height="2" fill="#00ff99"/></svg>
+        <span class="task-label">Remote Play</span>
+      </button>
+      <button class="w95-btn w95-task-btn hidden" id="taskNetwork">
+        <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="2" y="2" width="10" height="7" fill="#008080" stroke="#000" stroke-width="1"/><rect x="6" y="9" width="2" height="2" fill="#000"/><rect x="2" y="11" width="10" height="2" fill="#000080"/></svg>
+        <span class="task-label">Network Options</span>
+      </button>
+      <button class="w95-btn w95-task-btn hidden" id="taskHelp">
+        <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="2" y="1" width="10" height="12" fill="#fff" stroke="#000" stroke-width="1"/><rect x="4" y="4" width="6" height="1" fill="#000080"/><rect x="4" y="7" width="6" height="1" fill="#808080"/></svg>
+        <span class="task-label">Readme.txt</span>
+      </button>
+    </div>
+    <div class="w95-sunken-gray w95-tray">
+      <button class="tray-vol-btn" id="trayVolumeBtn" title="Volume" aria-label="Volume">
+        <svg id="trayVolIcon" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <path d="M2 6h3l4-3v10l-4-3H2z" fill="#808080" stroke="#000" stroke-width="1"/>
+          <path id="volWave1" d="M11 6h1v4h-1z" fill="#000080"/>
+          <path id="volWave2" d="M13 4h1v8h-1z" fill="#000080"/>
+          <path id="volMuteX" d="M11 5h1v1h1v1h1V6h1V5h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V7h-1V6h-1z" fill="#cc0000" style="display:none"/>
+        </svg>
+      </button>
+      <span id="trayClock">12:00 PM</span>
+    </div>
+  </footer>
+
+  <!-- Classic Windows 95 Hover Tooltip -->
+  <div class="w95-tooltip hidden" id="w95Tooltip"></div>
+
+  <script src="./js/vendor/qrcode.js"></script>
+  <script src="./js/vendor/peerjs.min.js"></script>
+  <script src="./js/protocol.js"></script>
+  <script src="./js/pixel-font.js"></script>
+  <script src="./js/sfx.js"></script>
+  <script src="./js/patterns.js"></script>
+  <script src="./js/levels.js"></script>
+  <script src="./js/upgrades.js"></script>
+  <script src="./js/rtc-host.js"></script>
+  <script src="./js/game.js"></script>
+  <script src="./js/desktop-app.js"></script>
+</body>
+</html>

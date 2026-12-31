@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>GoogolBonk Remote Play</title>
+  <link rel="stylesheet" href="./css/win95.css" />
+  <link rel="stylesheet" href="./css/remote.css" />
+</head>
+<body class="remote-env">
+  <section class="w95-window remote-window">
+    <div class="w95-titlebar">
+      <div class="w95-titlebar-left">
+        <span class="w95-title-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges">
+            <rect x="1" y="2" width="12" height="3" fill="#ff2244"/>
+            <rect x="1" y="6" width="6" height="3" fill="#00ccff"/>
+            <rect x="7" y="6" width="6" height="3" fill="#ffdd00"/>
+            <rect x="3" y="11" width="8" height="2" fill="#22dd44"/>
+          </svg>
+        </span>
+        <span class="w95-title-text" id="remoteTitle">GoogolBonk - Remote Play</span>
+      </div>
+      <div class="w95-title-controls">
+        <button class="w95-ctrl-btn" id="btnOpenP2PCode" title="Direct P2P Code" aria-label="Direct P2P Code">
+          <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><rect x="1" y="1" width="8" height="2" fill="#000"/><rect x="1" y="3" width="1" height="5" fill="#000"/><rect x="8" y="3" width="1" height="5" fill="#000"/><rect x="1" y="7" width="8" height="1" fill="#000"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="remote-toolbar">
+      <div class="remote-toolbar-group">
+        <button class="w95-btn" id="btnColor">
+          <span class="remote-swatch" id="colorSwatch"></span>
+          <span>Color</span>
+        </button>
+        <button class="w95-btn remote-action-btn" id="btnAction">LAUNCH</button>
+        <button class="w95-btn" id="btnMute">Sound: On</button>
+      </div>
+      <div class="remote-toolbar-group">
+        <label for="simPingSelect">Sim Ping:</label>
+        <select class="w95-select" id="simPingSelect" style="width:76px;">
+          <option value="0" selected>0 ms</option>
+          <option value="60">60 ms</option>
+          <option value="120">120 ms</option>
+          <option value="200">200 ms</option>
+        </select>
+        <button class="w95-btn" id="btnManualP2P">P2P Code</button>
+      </div>
+    </div>
+
+    <div class="w95-sunken remote-canvas-wrap">
+      <canvas id="remoteCanvas" width="640" height="520"></canvas>
+    </div>
+
+    <div class="w95-statusbar">
+      <div class="w95-status-cell" style="flex:1">
+        <span class="remote-status-dot" id="statusDot"></span>
+        <span id="statusText">Connecting...</span>
+      </div>
+      <div class="w95-status-cell" id="rttCell">-- ms</div>
+      <div class="w95-status-cell" id="snapCell">-- B</div>
+      <div class="w95-status-cell" id="rbCell">RB: 0</div>
+    </div>
+  </section>
+
+  <!-- Color Picker Modal -->
+  <div class="remote-modal-backdrop hidden" id="colorModal">
+    <div class="w95-window remote-dialog">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-text" id="pickerTitle">Choose Paddle Color</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnCloseColor" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="remote-dialog-body">
+        <div class="remote-color-grid" id="colorGrid"></div>
+        <button class="w95-btn w95-btn-primary" id="btnColorReady">START PLAYING</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cooperative Upgrades Modal -->
+  <div class="remote-modal-backdrop hidden" id="upgradesModal">
+    <div class="w95-window remote-dialog">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-text">Upgrades</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnCloseUpgrades" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="remote-dialog-body">
+        <div class="w95-sunken remote-upg-header" id="upgPointsText">0 pts</div>
+        <div class="w95-tabs" id="upgTabs">
+          <button class="w95-tab active" data-tab="core">Core</button>
+          <button class="w95-tab" data-tab="powerups">Powerups</button>
+          <button class="w95-tab hidden" data-tab="wide" id="tabWide">Wide</button>
+          <button class="w95-tab" data-tab="econ">Econ</button>
+          <button class="w95-tab hidden" data-tab="shadow" id="tabShadow">Shadow</button>
+        </div>
+        <div class="w95-raised w95-tab-panel remote-upg-panel">
+          <div id="wideTreeControls" class="hidden">
+            <div class="w95-sunken-gray remote-wide-toggle">
+              <label><input type="radio" name="wideTree" value="max" id="radioWideMax" checked /><span>Max Tree</span></label>
+              <label><input type="radio" name="wideTree" value="min" id="radioWideMin" /><span>Min Tree</span></label>
+            </div>
+            <div class="w95-sunken remote-wide-bounds">
+              <span id="wideMinLabel">Min: 60px</span>
+              <span id="wideBaseLabel">Base: 86px</span>
+              <span id="wideMaxLabel">Max: 240px</span>
+            </div>
+          </div>
+          <div class="remote-upg-list" id="upgList"></div>
+        </div>
+        <button class="w95-btn w95-btn-primary" id="btnDoneUpgrades">BACK TO PADDLE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Serverless Direct P2P Offer/Answer Modal -->
+  <div class="remote-modal-backdrop hidden" id="p2pModal">
+    <div class="w95-window remote-dialog">
+      <div class="w95-titlebar">
+        <div class="w95-titlebar-left">
+          <span class="w95-title-text">Direct P2P Connect</span>
+        </div>
+        <div class="w95-title-controls">
+          <button class="w95-ctrl-btn" id="btnCloseP2P" aria-label="Close">
+            <svg width="10" height="9" viewBox="0 0 10 9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z" fill="#000"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="remote-dialog-body">
+        <fieldset class="w95-fieldset">
+          <legend>1. Paste Host Offer Code</legend>
+          <textarea class="remote-textarea" id="offerInput" placeholder="Paste Offer code from Host..."></textarea>
+          <div style="margin-top:6px;text-align:right;">
+            <button class="w95-btn w95-btn-primary" id="btnMakeAnswer">Generate Answer</button>
+          </div>
+        </fieldset>
+        <fieldset class="w95-fieldset">
+          <legend>2. Copy Answer Code to Host</legend>
+          <textarea class="remote-textarea" id="answerOutput" readonly placeholder="Your Answer code will appear here..."></textarea>
+          <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;">
+            <span id="p2pStatusText">Ready</span>
+            <button class="w95-btn" id="btnCopyAnswer">Copy Answer</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/vendor/peerjs.min.js"></script>
+  <script src="./js/protocol.js"></script>
+  <script src="./js/pixel-font.js"></script>
+  <script src="./js/sfx.js"></script>
+  <script src="./js/patterns.js"></script>
+  <script src="./js/levels.js"></script>
+  <script src="./js/upgrades.js"></script>
+  <script src="./js/game.js"></script>
+  <script src="./js/rtc-remote.js"></script>
+  <script src="./js/remote-app.js"></script>
+</body>
+</html>

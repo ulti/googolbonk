@@ -1,0 +1,479 @@
+/* Mobile Windows 95 Phone Gamepad Layout */
+html, body.phone-env {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--win-teal);
+  display: flex;
+  padding:
+    max(5px, env(safe-area-inset-top))
+    max(5px, env(safe-area-inset-right))
+    max(5px, env(safe-area-inset-bottom))
+    max(5px, env(safe-area-inset-left));
+}
+
+.phone-window {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.phone-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 4px;
+  background: var(--win-face);
+  border-bottom: 1px solid var(--win-shadow);
+  box-shadow: 0 1px 0 var(--win-white);
+  flex-wrap: wrap;
+}
+
+.phone-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.color-btn-swatch {
+  width: 16px;
+  height: 12px;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7);
+  display: inline-block;
+}
+
+.hud-pill {
+  font-family: var(--win-mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 6px;
+  background: #070a14;
+  color: #ffe600;
+  border-top: 1px solid var(--win-shadow);
+  border-left: 1px solid var(--win-shadow);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+}
+
+/* Main Control Deck */
+.control-deck {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px;
+}
+
+/* Giant Ultra-Low-Latency Recessed Touchpad */
+.touchpad {
+  flex: 1;
+  min-height: 140px;
+  position: relative;
+  background: #0c1020;
+  overflow: hidden;
+  touch-action: none;
+  cursor: ew-resize;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.touchpad-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 180, 180, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 180, 180, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.touchpad-groove {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  background: #050811;
+  border-top: 2px solid #000;
+  border-left: 2px solid #000;
+  border-right: 2px solid #304060;
+  border-bottom: 2px solid #304060;
+  pointer-events: none;
+}
+
+.touchpad-hint {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-family: var(--win-mono);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+  letter-spacing: 0.5px;
+}
+
+.touchpad-ticks {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--win-mono);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  padding: 0 4%;
+}
+
+/* Live Miniature Win95 Paddle Inside Touchpad */
+.mini-paddle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  background: #ff2a2a;
+  border-top: 3px solid rgba(255, 255, 255, 0.8);
+  border-left: 3px solid rgba(255, 255, 255, 0.8);
+  border-right: 3px solid rgba(0, 0, 0, 0.75);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.2), 0 4px 0 rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000;
+  pointer-events: none;
+  z-index: 3;
+  will-change: left;
+}
+
+.mini-paddle::before,
+.mini-paddle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 8px;
+  background: #c0c0c0;
+}
+.mini-paddle::before { left: 3px; }
+.mini-paddle::after { right: 3px; }
+
+.mini-paddle.active {
+  filter: brightness(1.15);
+}
+
+/* Big Action Button */
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-action-big {
+  flex: 1;
+  min-height: 54px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  touch-action: manipulation;
+}
+
+.phone-window button,
+.picker-dialog button,
+.phone-upg-dialog button {
+  touch-action: manipulation;
+}
+
+.btn-action-big.glow {
+  background: #ffe600;
+  color: #000000;
+  animation: pulseBtn 0.85s infinite alternate;
+}
+
+.btn-action-big.upgrade-ready {
+  background: #24e030;
+  color: #000000;
+  animation: pulseBtn 0.9s infinite alternate;
+}
+
+.btn-action-big:disabled {
+  background: var(--win-face);
+  color: var(--win-disabled);
+  text-shadow: 1px 1px 0 var(--win-white);
+  cursor: default;
+  pointer-events: none;
+  animation: none;
+}
+
+@keyframes pulseBtn {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.18); }
+}
+
+/* Landscape Optimization: Put Action Button on Right Side like a Gamepad! */
+@media (orientation: landscape) and (max-height: 540px) {
+  .control-deck {
+    flex-direction: row;
+  }
+  .action-row {
+    width: 128px;
+    flex-direction: column;
+  }
+  .btn-action-big {
+    flex: 1;
+    height: 100%;
+    font-size: 12px;
+  }
+}
+
+/* Color Picker Modal (Pops up right after connecting!) */
+.picker-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 200;
+}
+
+.picker-backdrop.hidden {
+  display: none;
+}
+
+.picker-dialog {
+  width: min(360px, 100%);
+}
+
+.picker-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paddle-preview-box {
+  background: #0c1020;
+  padding: 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-paddle {
+  width: 130px;
+  height: 24px;
+  background: #ff2a2a;
+  border-top: 3px solid rgba(255, 255, 255, 0.8);
+  border-left: 3px solid rgba(255, 255, 255, 0.8);
+  border-right: 3px solid rgba(0, 0, 0, 0.75);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.color-tile {
+  height: 40px;
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-dark);
+  border-bottom: 2px solid var(--win-dark);
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+}
+
+.color-tile.selected {
+  outline: 3px solid #000080;
+  outline-offset: 1px;
+  transform: scale(0.95);
+}
+
+.color-tile.selected::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.picker-ready-btn {
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Status Indicators */
+.dot-status {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border: 1px solid #000;
+  background: #808080;
+}
+
+.dot-status.p2p { background: #00e030; }
+.dot-status.ws { background: #ffaa00; }
+.dot-status.err { background: #ff2222; }
+
+
+/* Phone Cooperative Upgrades Modal */
+.phone-upg-dialog {
+  width: min(410px, 100%);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-upg-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  flex: 1;
+}
+
+.phone-upg-header {
+  background: #070a14;
+  color: #ffe600;
+  padding: 5px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.phone-upg-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.phone-upg-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  min-height: 0;
+  flex: 1;
+}
+
+.phone-wide-toggle {
+  display: flex;
+  justify-content: space-around;
+  padding: 5px 6px;
+  margin-bottom: 4px;
+}
+
+.phone-wide-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.phone-wide-bounds {
+  background: #070a14;
+  color: #00e5ff;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.phone-upg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  max-height: 46dvh;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+.phone-upg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 7px;
+  background: var(--win-face);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-shadow);
+  border-bottom: 1px solid var(--win-shadow);
+}
+
+.phone-upg-row.inactive-tree {
+  opacity: 0.65;
+}
+
+.phone-upg-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.phone-upg-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phone-upg-stat {
+  font-size: 13px;
+  color: #000080;
+}
+
+.phone-upg-buy {
+  min-width: 82px;
+  min-height: 30px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.phone-upg-buy.affordable {
+  background: #d8ffd8;
+}
+
+.phone-upg-done {
+  min-height: 36px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}

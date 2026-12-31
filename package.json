@@ -1,0 +1,16 @@
+{
+  "name": "googolbonk",
+  "version": "1.0.0",
+  "description": "Retro 1995-styled cooperative multiplayer incremental bonker with direct LAN WebRTC phone gamepads and P2P rollback remote play",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:font": "node scripts/build-win95-font.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "selfsigned": "^2.4.1",
+    "ws": "^8.18.0"
+  }
+}
