@@ -33,6 +33,9 @@ body.desktop-env {
 
 .floating-window > .w95-titlebar {
   cursor: move;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .floating-window.dragging {
@@ -113,6 +116,7 @@ body.desktop-env {
   display: block;
   background: #070a14;
   image-rendering: pixelated;
+  touch-action: none;
   cursor: crosshair;
 }
 

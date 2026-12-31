@@ -683,8 +683,17 @@
     let offsetX = 0;
     let offsetY = 0;
 
+    titlebar.addEventListener('touchstart', (ev) => {
+      if (ev.target.closest('.w95-title-controls')) return;
+      ev.preventDefault();
+    }, { passive: false });
+
+    titlebar.addEventListener('touchmove', (ev) => {
+      if (dragPointerId !== null) ev.preventDefault();
+    }, { passive: false });
+
     titlebar.addEventListener('pointerdown', (ev) => {
-      if (ev.button !== 0) return;
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
       if (ev.target.closest('.w95-title-controls')) return;
       ev.preventDefault();
       closeAllPopups();
@@ -695,11 +704,12 @@
       offsetY = ev.clientY - rect.top;
       dragPointerId = ev.pointerId;
       el.classList.add('dragging');
-      titlebar.setPointerCapture?.(ev.pointerId);
+      try { titlebar.setPointerCapture?.(ev.pointerId); } catch {}
     });
 
-    titlebar.addEventListener('pointermove', (ev) => {
+    const onDragMove = (ev) => {
       if (ev.pointerId !== dragPointerId) return;
+      ev.preventDefault();
       const rect = el.getBoundingClientRect();
       const minLeft = -(rect.width - 96);
       const maxLeft = Math.max(0, window.innerWidth - 96);
@@ -708,16 +718,18 @@
       const nextTop = Math.max(0, Math.min(maxTop, ev.clientY - offsetY));
       el.style.left = `${Math.round(nextLeft)}px`;
       el.style.top = `${Math.round(nextTop)}px`;
-    });
+    };
 
     const endDrag = (ev) => {
       if (ev.pointerId !== dragPointerId) return;
       dragPointerId = null;
       el.classList.remove('dragging');
-      titlebar.releasePointerCapture?.(ev.pointerId);
+      try { titlebar.releasePointerCapture?.(ev.pointerId); } catch {}
     };
-    titlebar.addEventListener('pointerup', endDrag);
-    titlebar.addEventListener('pointercancel', endDrag);
+
+    window.addEventListener('pointermove', onDragMove, { passive: false });
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
   }
 
   Object.keys(winMap).forEach(attachWindowBehavior);
